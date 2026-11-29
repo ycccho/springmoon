@@ -7,6 +7,45 @@ export async function onRequestGet(context) {
     return await handleCronUpdate(kv);
   }
 
+  if (action === 'history') {
+    if (!kv) {
+      return new Response(JSON.stringify({ success: false, error: 'KV binding not found' }), {
+        status: 500,
+        headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' }
+      });
+    }
+    const targetBlogId = searchParams.get('blogId');
+    if (targetBlogId) {
+      const historyStr = await kv.get(`blog:history:${targetBlogId}`);
+      const history = historyStr ? JSON.parse(historyStr) : {};
+      return new Response(JSON.stringify({ success: true, blogId: targetBlogId, history }), {
+        headers: { 'Content-Type': 'application/json; charset=utf-8', 'Access-Control-Allow-Origin': '*' }
+      });
+    }
+    let blogList = ['sundooclinic', 'dudu8882'];
+    const listStr = await kv.get('blog:list');
+    if (listStr) {
+      try {
+        const parsed = JSON.parse(listStr);
+        if (Array.isArray(parsed)) {
+          blogList = Array.from(new Set([...blogList, ...parsed]));
+        }
+      } catch (_) {}
+    }
+    const blogs = {};
+    for (const id of blogList) {
+      const hStr = await kv.get(`blog:history:${id}`);
+      if (hStr) {
+        try { blogs[id] = JSON.parse(hStr); } catch (_) { blogs[id] = {}; }
+      } else {
+        blogs[id] = {};
+      }
+    }
+    return new Response(JSON.stringify({ success: true, blogList, blogs }), {
+      headers: { 'Content-Type': 'application/json; charset=utf-8', 'Access-Control-Allow-Origin': '*' }
+    });
+  }
+
   // Action: info (default)
   const blogId = searchParams.get('blogId');
   if (!blogId) {
