@@ -24,6 +24,7 @@
       --accent-soft: #ebe6ff;
       --line: rgba(42, 24, 89, 0.08);
       --danger: #e11d48;
+      --ok: #10b981;
       --shadow-card: 0 6px 20px rgba(35, 30, 80, 0.07);
       --shadow-btn: 0 8px 24px rgba(38, 36, 92, 0.14);
       --font: -apple-system, BlinkMacSystemFont, "SamsungOne", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Noto Sans JP", sans-serif;
@@ -69,22 +70,36 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: calc(env(safe-area-inset-top) + 12px) 16px 10px;
+      padding: calc(env(safe-area-inset-top) + 12px) 14px 8px;
       gap: 8px;
       flex-shrink: 0;
-      z-index: 10;
+      z-index: 20;
     }
 
     .lang-bar {
       display: flex;
       align-items: center;
-      gap: 6px;
-      background: rgba(255, 255, 255, 0.88);
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.92);
       border: 1px solid var(--line);
       border-radius: 999px;
-      padding: 4px 6px;
+      padding: 4px 10px;
       box-shadow: 0 2px 10px rgba(35, 30, 80, 0.05);
       backdrop-filter: blur(10px);
+    }
+
+    .lang-fixed {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink);
+      padding-right: 4px;
+    }
+
+    .lang-arrow {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent);
+      padding: 0 2px;
     }
 
     .lang-select {
@@ -92,30 +107,16 @@
       background: transparent;
       color: var(--ink);
       font-size: 13px;
-      font-weight: 700;
-      padding: 4px 6px;
+      font-weight: 800;
+      padding: 3px 2px;
       outline: none;
       cursor: pointer;
-    }
-
-    .swap-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      border: none;
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-size: 13px;
-      font-weight: 800;
-      cursor: pointer;
-      display: grid;
-      place-items: center;
     }
 
     .top-actions {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
     }
 
     .icon-btn {
@@ -123,7 +124,7 @@
       padding: 0 10px;
       border-radius: 999px;
       border: 1px solid var(--line);
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.92);
       color: var(--ink-sub);
       font-size: 12px;
       font-weight: 700;
@@ -140,10 +141,45 @@
       color: #fff;
     }
 
-    /* Install Banner */
+    /* Mode Tabs (Voice / Camera) */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin: 0 14px 6px;
+      padding: 4px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--line);
+      flex-shrink: 0;
+      z-index: 20;
+    }
+
+    .mode-tab {
+      height: 36px;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--ink-sub);
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .mode-tab.active {
+      background: #ffffff;
+      color: var(--accent);
+      box-shadow: 0 2px 8px rgba(35, 30, 80, 0.08);
+    }
+
     #installBtn {
       display: none;
-      margin: 0 16px 6px;
+      margin: 0 14px 6px;
       padding: 8px 12px;
       border-radius: 12px;
       border: 1px solid rgba(90, 70, 216, 0.2);
@@ -155,9 +191,23 @@
       justify-content: center;
       align-items: center;
       gap: 6px;
+      flex-shrink: 0;
     }
 
-    /* Chat Area */
+    /* Views */
+    .view {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .view.active {
+      display: flex;
+    }
+
+    /* ===== VOICE VIEW ===== */
     .chat-list {
       flex: 1;
       overflow-y: auto;
@@ -175,29 +225,15 @@
       padding: 20px;
     }
 
-    .empty-icon {
-      font-size: 36px;
-      margin-bottom: 10px;
-    }
-
-    .empty-title {
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--ink);
-      margin-bottom: 6px;
-    }
-
-    .empty-sub {
-      font-size: 13px;
-      line-height: 1.5;
-    }
+    .empty-icon { font-size: 36px; margin-bottom: 10px; }
+    .empty-title { font-size: 16px; font-weight: 800; color: var(--ink); margin-bottom: 6px; }
+    .empty-sub { font-size: 13px; line-height: 1.55; }
 
     .bubble-row {
       display: flex;
       width: 100%;
       animation: fadeUp 0.2s ease;
     }
-
     .bubble-row.me { justify-content: flex-end; }
     .bubble-row.other { justify-content: flex-start; }
 
@@ -207,7 +243,7 @@
     }
 
     .bubble {
-      max-width: 84%;
+      max-width: 86%;
       border-radius: 20px;
       padding: 12px 14px 12px 16px;
       box-shadow: var(--shadow-card);
@@ -216,19 +252,17 @@
       gap: 10px;
     }
 
-    .bubble-row.me .bubble {
-      background: var(--card-me);
-      border-bottom-right-radius: 6px;
-    }
+    .bubble-row.me .bubble { background: var(--card-me); border-bottom-right-radius: 6px; }
+    .bubble-row.other .bubble { background: var(--card-other); border-bottom-left-radius: 6px; }
 
-    .bubble-row.other .bubble {
-      background: var(--card-other);
-      border-bottom-left-radius: 6px;
-    }
+    .bubble-text { min-width: 0; flex: 1; }
 
-    .bubble-text {
-      min-width: 0;
-      flex: 1;
+    .dir-tag {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 2px;
+      opacity: 0.8;
     }
 
     .src-text {
@@ -267,10 +301,7 @@
       padding-left: 2px;
     }
 
-    .bubble-row.other .play-btn {
-      background: #f4f2fc;
-    }
-
+    .bubble-row.other .play-btn { background: #f4f2fc; }
     .play-btn.speaking {
       background: var(--accent);
       color: #fff;
@@ -282,12 +313,11 @@
       50% { transform: scale(1.1); }
     }
 
-    /* Live interim transcript */
     .live-banner {
       margin: 0 16px 8px;
       padding: 10px 14px;
       border-radius: 14px;
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.9);
       border: 1px solid rgba(90, 70, 216, 0.22);
       font-size: 13px;
       color: var(--ink);
@@ -295,8 +325,8 @@
       align-items: center;
       gap: 8px;
       backdrop-filter: blur(8px);
+      flex-shrink: 0;
     }
-
     .live-banner.show { display: flex; }
 
     .live-dot {
@@ -307,7 +337,6 @@
       flex-shrink: 0;
       animation: blink 1s infinite;
     }
-
     @keyframes blink {
       0%, 100% { opacity: 1; transform: scale(1); }
       50% { opacity: 0.4; transform: scale(0.85); }
@@ -321,82 +350,14 @@
       font-weight: 600;
     }
 
-    /* Bottom Dock */
     .dock {
-      padding: 8px 16px calc(env(safe-area-inset-bottom) + 18px);
+      padding: 6px 16px calc(env(safe-area-inset-bottom) + 18px);
       display: flex;
       flex-direction: column;
       gap: 10px;
       flex-shrink: 0;
     }
 
-    /* Speaker choice pills (quick tap to speak either language) */
-    .speaker-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .spk-btn {
-      height: 44px;
-      border-radius: 14px;
-      border: 1px solid var(--line);
-      background: rgba(255, 255, 255, 0.88);
-      color: var(--ink);
-      font-size: 13px;
-      font-weight: 800;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      box-shadow: 0 3px 12px rgba(35, 30, 80, 0.06);
-      transition: transform 0.1s ease, background 0.15s ease, color 0.15s ease;
-    }
-
-    .spk-btn:active { transform: scale(0.97); }
-    .spk-btn.listening {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #ffffff;
-      box-shadow: 0 6px 20px rgba(90, 70, 216, 0.35);
-    }
-
-    /* Main circular Pause/Mic & Stop buttons (Galaxy style) */
-    .main-controls {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 24px;
-      padding: 2px 0;
-    }
-
-    .circle-btn {
-      width: 60px;
-      height: 60px;
-      border-radius: 50%;
-      border: none;
-      background: #ffffff;
-      color: #111111;
-      box-shadow: var(--shadow-btn);
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-      font-size: 22px;
-      transition: transform 0.12s ease, background 0.15s ease, color 0.15s ease;
-    }
-
-    .circle-btn:active { transform: scale(0.94); }
-    .circle-btn.active {
-      background: var(--accent);
-      color: #ffffff;
-    }
-    .circle-btn:disabled {
-      opacity: 0.45;
-      cursor: default;
-    }
-
-    /* Text fallback input */
     .type-row {
       display: none;
       gap: 6px;
@@ -406,7 +367,6 @@
       padding: 6px;
       box-shadow: 0 4px 14px rgba(35, 30, 80, 0.08);
     }
-
     .type-row.open { display: flex; }
 
     .type-input {
@@ -430,18 +390,228 @@
       cursor: pointer;
     }
 
+    /* Single subtle primed-language indicator pill */
+    .listen-pill-wrap {
+      display: flex;
+      justify-content: center;
+    }
+
+    .listen-pill {
+      border: 1px solid rgba(90, 70, 216, 0.22);
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 2px 8px rgba(35, 30, 80, 0.05);
+    }
+    .listen-pill b { color: var(--accent); }
+
+    .main-controls {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 28px;
+      padding: 2px 0;
+    }
+
+    .circle-btn {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      border: none;
+      background: #ffffff;
+      color: #111111;
+      box-shadow: var(--shadow-btn);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: transform 0.12s ease, background 0.15s ease, color 0.15s ease;
+    }
+    .circle-btn:active { transform: scale(0.94); }
+    .circle-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 8px 26px rgba(90, 70, 216, 0.38);
+    }
+    .circle-btn:disabled { opacity: 0.42; cursor: default; }
+
     .status-note {
       text-align: center;
       font-size: 11px;
       color: var(--ink-sub);
+      line-height: 1.4;
+    }
+
+    /* ===== CAMERA OCR VIEW ===== */
+    .cam-wrap {
+      position: relative;
+      flex: 1;
+      margin: 0 12px 10px;
+      border-radius: 20px;
+      overflow: hidden;
+      background: #0d1017;
+      box-shadow: 0 10px 30px rgba(20, 20, 50, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #camVideo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    #camPhotoPreview {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #0d1017;
+      display: none;
+      z-index: 2;
+    }
+
+    .scan-box {
+      position: absolute;
+      left: 8%;
+      right: 8%;
+      top: 20%;
+      height: 36%;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      border-radius: 16px;
+      box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.34);
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .scan-hint {
+      position: absolute;
+      top: -26px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(0, 0, 0, 0.6);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .cam-result {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      background: rgba(18, 16, 40, 0.88);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 16px;
+      padding: 12px 14px;
+      color: #ffffff;
+      z-index: 5;
+      max-height: 44%;
+      overflow-y: auto;
+    }
+
+    .cam-res-status {
+      font-size: 11px;
+      font-weight: 700;
+      color: #a5b4fc;
+      margin-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cam-res-dst {
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.4;
+      color: #ffffff;
+      margin-bottom: 4px;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+
+    .cam-res-src {
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.72);
+      line-height: 1.35;
+      margin-bottom: 8px;
+      word-break: break-all;
+    }
+
+    .cam-res-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .cam-mini-btn {
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .cam-dock {
+      padding: 0 14px calc(env(safe-area-inset-bottom) + 16px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .cam-btn {
+      flex: 1;
+      height: 46px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 4px 14px rgba(35, 30, 80, 0.08);
+    }
+
+    .cam-btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      flex: 1.25;
+    }
+
+    .cam-btn.auto-on {
+      background: var(--ok);
+      border-color: var(--ok);
+      color: #fff;
     }
 
     .toast {
       position: fixed;
-      top: 68px;
+      top: 72px;
       left: 50%;
       transform: translateX(-50%);
-      background: rgba(28, 22, 58, 0.9);
+      background: rgba(28, 22, 58, 0.92);
       color: #fff;
       font-size: 12px;
       font-weight: 600;
@@ -450,7 +620,7 @@
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s ease;
-      z-index: 50;
+      z-index: 60;
       white-space: nowrap;
     }
     .toast.show { opacity: 1; }
@@ -460,16 +630,11 @@
   <div class="app">
     <header class="topbar">
       <div class="lang-bar">
-        <select id="myLang" class="lang-select" aria-label="내 언어">
-          <option value="ko" selected>한국어</option>
-          <option value="ja">日本語</option>
-          <option value="en">English</option>
-        </select>
-        <button class="swap-btn" id="swapBtn" title="언어 바꾸기">⇄</button>
-        <select id="otherLang" class="lang-select" aria-label="상대 언어">
-          <option value="ja" selected>日本語</option>
-          <option value="en">English</option>
-          <option value="ko">한국어</option>
+        <span class="lang-fixed">한국어</span>
+        <span class="lang-arrow">⇄</span>
+        <select id="partnerLang" class="lang-select" aria-label="상대 언어">
+          <option value="ja" selected>日本語 (일본어)</option>
+          <option value="en">English (영어)</option>
         </select>
       </div>
 
@@ -480,76 +645,121 @@
       </div>
     </header>
 
+    <div class="mode-tabs">
+      <button class="mode-tab active" id="tabVoice">🎙️ 음성 통역</button>
+      <button class="mode-tab" id="tabCam">📷 카메라 번역</button>
+    </div>
+
     <button id="installBtn">📲 갤럭시 홈 화면에 앱으로 추가</button>
 
-    <main class="chat-list" id="chatList">
-      <div class="empty-state" id="emptyState">
-        <div class="empty-icon">🎙️</div>
-        <div class="empty-title">바로 말해서 통역하기</div>
-        <div class="empty-sub">
-          아래 <b>내 언어</b> 버튼을 누르고 말하면<br />
-          상대 언어 <b>텍스트 + 음성</b>으로 즉시 번역됩니다.<br />
-          (한·일·영 0원 무료 세팅)
+    <!-- VOICE VIEW -->
+    <section class="view active" id="voiceView">
+      <main class="chat-list" id="chatList">
+        <div class="empty-state" id="emptyState">
+          <div class="empty-icon">🎙️</div>
+          <div class="empty-title">버튼 하나로 자동 양방향 통역</div>
+          <div class="empty-sub">
+            상단에서 <b>일본어 / 영어</b>만 고른 뒤<br />
+            아래 <b>마이크 버튼</b> 하나만 누르면<br />
+            한국어↔상대어 <b>텍스트 + 음성</b>으로 자동 번역됩니다.
+          </div>
+        </div>
+      </main>
+
+      <div class="live-banner" id="liveBanner">
+        <span class="live-dot"></span>
+        <span class="live-text" id="liveText">듣는 중...</span>
+      </div>
+
+      <div class="dock">
+        <div class="type-row" id="typeRow">
+          <input id="typeInput" class="type-input" type="text" placeholder="한국어/일본어/영어 입력 시 자동 번역..." />
+          <button id="sendBtn" class="send-btn">번역</button>
+        </div>
+
+        <div class="listen-pill-wrap">
+          <button class="listen-pill" id="listenLangPill" title="터치하면 인식 언어 즉시 전환">
+            인식 대기: <b id="listenLangText">한국어</b> · <span style="opacity:.65">터치해 전환</span>
+          </button>
+        </div>
+
+        <div class="main-controls">
+          <button class="circle-btn" id="pauseBtn" title="시작 / 일시정지" aria-label="시작 또는 일시정지">
+            <svg id="pauseSvg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3zm5-3a1 1 0 1 0-2 0 3 3 0 1 1-6 0 1 1 0 1 0-2 0 5 5 0 0 0 4 4.9V19H9a1 1 0 1 0 0 2h6a1 1 0 1 0 0-2h-2v-3.1A5 5 0 0 0 17 11z"/>
+            </svg>
+          </button>
+          <button class="circle-btn" id="stopBtn" title="중지" aria-label="중지" disabled>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+              <rect x="4" y="4" width="16" height="16" rx="3"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="status-note" id="statusNote">대기 중 · 버튼 1개로 한↔상대어 자동 판별 (0원 무료 세팅)</div>
+      </div>
+    </section>
+
+    <!-- CAMERA VIEW -->
+    <section class="view" id="camView">
+      <div class="cam-wrap">
+        <video id="camVideo" autoplay playsinline muted></video>
+        <img id="camPhotoPreview" alt="촬영 이미지" />
+        <div class="scan-box">
+          <div class="scan-hint" id="scanHint">번역할 글자를 박스 안에 맞추세요</div>
+        </div>
+
+        <div class="cam-result" id="camResult">
+          <div class="cam-res-status">
+            <span id="camStatus">카메라 준비 중...</span>
+            <span id="camLangTag">일/영 → 한국어</span>
+          </div>
+          <div class="cam-res-dst" id="camDst">메뉴판·표지판·문서를 비추고 [지금 번역] 또는 [자동 스캔]을 누르세요.</div>
+          <div class="cam-res-src" id="camSrc"></div>
+          <div class="cam-res-actions" id="camActions" style="display:none;">
+            <button class="cam-mini-btn" id="camSpeakBtn">🔊 읽기</button>
+            <button class="cam-mini-btn" id="camToChatBtn">💬 대화에 저장</button>
+            <button class="cam-mini-btn" id="camClearPhotoBtn" style="display:none;">카메라로 복귀</button>
+          </div>
         </div>
       </div>
-    </main>
 
-    <div class="live-banner" id="liveBanner">
-      <span class="live-dot"></span>
-      <span class="live-text" id="liveText">듣는 중...</span>
-    </div>
-
-    <div class="dock">
-      <div class="type-row" id="typeRow">
-        <input id="typeInput" class="type-input" type="text" placeholder="번역할 문장 입력 후 전송..." />
-        <button id="sendBtn" class="send-btn">번역</button>
+      <div class="cam-dock">
+        <button class="cam-btn" id="camAutoBtn">🔄 자동 스캔</button>
+        <button class="cam-btn primary" id="camSnapBtn">📸 지금 번역</button>
+        <button class="cam-btn" id="camFileBtn">🖼️ 사진</button>
+        <input id="camFileInput" type="file" accept="image/*" style="display:none;" />
       </div>
-
-      <div class="speaker-row">
-        <button class="spk-btn" id="otherMicBtn">🎤 <span id="otherMicLabel">일본어 듣기</span></button>
-        <button class="spk-btn" id="myMicBtn">🎤 <span id="myMicLabel">한국어 말하기</span></button>
-      </div>
-
-      <div class="main-controls">
-        <button class="circle-btn" id="pauseBtn" title="시작 / 일시정지" aria-label="시작 또는 일시정지">
-          <svg id="pauseSvg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3zm5-3a1 1 0 1 0-2 0 3 3 0 1 1-6 0 1 1 0 1 0-2 0 5 5 0 0 0 4 4.9V19H9a1 1 0 1 0 0 2h6a1 1 0 1 0 0-2h-2v-3.1A5 5 0 0 0 17 11z"/>
-          </svg>
-        </button>
-        <button class="circle-btn" id="stopBtn" title="중지" aria-label="중지" disabled>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-            <rect x="4" y="4" width="16" height="16" rx="3"/>
-          </svg>
-        </button>
-      </div>
-
-      <div class="status-note" id="statusNote">대기 중 · 크롬(갤럭시)에서 가장 잘 작동합니다</div>
-    </div>
+    </section>
 
     <div class="toast" id="toast"></div>
   </div>
 
+  <!-- Free client-side OCR engine (loaded only when camera mode runs) -->
   <script>
     const LANG_META = {
-      ko: { label: "한국어", stt: "ko-KR", tts: "ko-KR", short: "한" },
-      ja: { label: "일본어", stt: "ja-JP", tts: "ja-JP", short: "일" },
-      en: { label: "영어",   stt: "en-US", tts: "en-US", short: "영" },
+      ko: { label: "한국어", stt: "ko-KR", tts: "ko-KR", ocr: "kor" },
+      ja: { label: "일본어", stt: "ja-JP", tts: "ja-JP", ocr: "jpn" },
+      en: { label: "영어",   stt: "en-US", tts: "en-US", ocr: "eng" },
     };
 
-    const myLangEl = document.getElementById("myLang");
-    const otherLangEl = document.getElementById("otherLang");
-    const swapBtn = document.getElementById("swapBtn");
+    const partnerLangEl = document.getElementById("partnerLang");
     const ttsToggle = document.getElementById("ttsToggle");
     const typeToggle = document.getElementById("typeToggle");
     const clearBtn = document.getElementById("clearBtn");
+    const tabVoice = document.getElementById("tabVoice");
+    const tabCam = document.getElementById("tabCam");
+    const voiceView = document.getElementById("voiceView");
+    const camView = document.getElementById("camView");
+    const installBtn = document.getElementById("installBtn");
+
+    // Voice DOM
     const chatList = document.getElementById("chatList");
     const emptyState = document.getElementById("emptyState");
     const liveBanner = document.getElementById("liveBanner");
     const liveText = document.getElementById("liveText");
-    const myMicBtn = document.getElementById("myMicBtn");
-    const otherMicBtn = document.getElementById("otherMicBtn");
-    const myMicLabel = document.getElementById("myMicLabel");
-    const otherMicLabel = document.getElementById("otherMicLabel");
+    const listenLangPill = document.getElementById("listenLangPill");
+    const listenLangText = document.getElementById("listenLangText");
     const pauseBtn = document.getElementById("pauseBtn");
     const pauseSvg = document.getElementById("pauseSvg");
     const stopBtn = document.getElementById("stopBtn");
@@ -557,18 +767,44 @@
     const typeRow = document.getElementById("typeRow");
     const typeInput = document.getElementById("typeInput");
     const sendBtn = document.getElementById("sendBtn");
+
+    // Camera DOM
+    const camVideo = document.getElementById("camVideo");
+    const camPhotoPreview = document.getElementById("camPhotoPreview");
+    const camStatus = document.getElementById("camStatus");
+    const camLangTag = document.getElementById("camLangTag");
+    const camDst = document.getElementById("camDst");
+    const camSrc = document.getElementById("camSrc");
+    const camActions = document.getElementById("camActions");
+    const camSpeakBtn = document.getElementById("camSpeakBtn");
+    const camToChatBtn = document.getElementById("camToChatBtn");
+    const camClearPhotoBtn = document.getElementById("camClearPhotoBtn");
+    const camAutoBtn = document.getElementById("camAutoBtn");
+    const camSnapBtn = document.getElementById("camSnapBtn");
+    const camFileBtn = document.getElementById("camFileBtn");
+    const camFileInput = document.getElementById("camFileInput");
     const toastEl = document.getElementById("toast");
-    const installBtn = document.getElementById("installBtn");
 
     let autoSpeak = true;
-    let activeRole = null; // "me" | "other" | null
-    let isListening = false;
-    let lastRole = "me";
+    let isRunning = false;
+    let currentSttLang = "ko"; // Primed mic language (alternates cleanly or flipped by tap)
     let recognition = null;
     let isSpeakingNow = false;
     let restartTimer = null;
     let deferredPrompt = null;
     let history = [];
+
+    // Camera state
+    let camStream = null;
+    let camAutoOn = false;
+    let camAutoTimer = null;
+    let ocrBusy = false;
+    let tesseractReady = false;
+    let lastCamSrc = "";
+    let lastCamDst = "";
+    let lastCamDstLang = "ko";
+    let lastCamSrcLang = "ja";
+    let workerCache = {};
 
     const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
 
@@ -576,21 +812,19 @@
       toastEl.textContent = msg;
       toastEl.classList.add("show");
       clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => toastEl.classList.remove("show"), 2000);
+      showToast._t = setTimeout(() => toastEl.classList.remove("show"), 2200);
     }
 
-    function updateLabels() {
-      const m = LANG_META[myLangEl.value];
-      const o = LANG_META[otherLangEl.value];
-      myMicLabel.textContent = `${m.label} 말하기`;
-      otherMicLabel.textContent = `${o.label} 듣기`;
+    function updateLangUI() {
+      const p = LANG_META[partnerLangEl.value];
+      listenLangText.textContent = LANG_META[currentSttLang].label;
+      camLangTag.textContent = `${p.label} → 한국어`;
     }
 
     function savePrefs() {
       try {
-        localStorage.setItem("tl_prefs", JSON.stringify({
-          my: myLangEl.value,
-          other: otherLangEl.value,
+        localStorage.setItem("tl_prefs_v2", JSON.stringify({
+          partner: partnerLangEl.value,
           autoSpeak
         }));
       } catch {}
@@ -598,20 +832,37 @@
 
     function loadPrefs() {
       try {
-        const p = JSON.parse(localStorage.getItem("tl_prefs") || "{}");
-        if (p.my && LANG_META[p.my]) myLangEl.value = p.my;
-        if (p.other && LANG_META[p.other]) otherLangEl.value = p.other;
+        const p = JSON.parse(localStorage.getItem("tl_prefs_v2") || "{}");
+        if (p.partner && (p.partner === "ja" || p.partner === "en")) {
+          partnerLangEl.value = p.partner;
+        }
         if (typeof p.autoSpeak === "boolean") {
           autoSpeak = p.autoSpeak;
           ttsToggle.classList.toggle("active", autoSpeak);
           ttsToggle.textContent = autoSpeak ? "🔊 음성" : "🔇 음소거";
         }
       } catch {}
-      updateLabels();
+      updateLangUI();
     }
 
-    // Free zero-cost translation (Google GTX endpoint -> MyMemory fallback)
+    // Script-based automatic language detection (Korean vs Japanese vs English)
+    function detectScriptLang(text, fallbackPartner) {
+      const hasHangul = /[\uAC00-\uD7A3\u3130-\u318F]/.test(text);
+      const hasKana = /[\u3040-\u30FF]/.test(text);
+      const hasKanji = /[\u4E00-\u9FFF]/.test(text);
+      const latinCount = (text.match(/[A-Za-z]/g) || []).length;
+      const hangulCount = (text.match(/[\uAC00-\uD7A3]/g) || []).length;
+
+      if (hasKana) return "ja";
+      if (hasKanji && !hasHangul) return "ja";
+      if (hasHangul && hangulCount >= latinCount) return "ko";
+      if (latinCount > 0 && hangulCount === 0) return "en";
+      return hasHangul ? "ko" : fallbackPartner;
+    }
+
+    // Free 0-cost translation (Google GTX -> MyMemory fallback)
     async function translateText(text, sl, tl) {
+      if (!text.trim()) return "";
       if (sl === tl) return text;
       try {
         const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${encodeURIComponent(sl)}&tl=${encodeURIComponent(tl)}&dt=t&q=${encodeURIComponent(text)}`;
@@ -662,10 +913,9 @@
       utter.onend = utter.onerror = () => {
         isSpeakingNow = false;
         if (btnEl) btnEl.classList.remove("speaking");
-        // Resume listening after TTS finishes to prevent feedback loop
-        if (resumeAfter && activeRole) {
+        if (resumeAfter && isRunning) {
           clearTimeout(restartTimer);
-          restartTimer = setTimeout(() => startRecognition(activeRole), 220);
+          restartTimer = setTimeout(() => startRecognition(), 220);
         }
       };
 
@@ -684,6 +934,10 @@
       const txtWrap = document.createElement("div");
       txtWrap.className = "bubble-text";
 
+      const dirEl = document.createElement("div");
+      dirEl.className = "dir-tag";
+      dirEl.textContent = `${LANG_META[srcLang].label} → ${LANG_META[dstLang].label}`;
+
       const srcEl = document.createElement("div");
       srcEl.className = "src-text";
       srcEl.textContent = srcText;
@@ -692,6 +946,7 @@
       dstEl.className = "dst-text";
       dstEl.textContent = dstText;
 
+      txtWrap.appendChild(dirEl);
       txtWrap.appendChild(srcEl);
       txtWrap.appendChild(dstEl);
 
@@ -723,56 +978,58 @@
       } catch {}
     }
 
-    async function handleUtterance(role, text, fromVoice = true) {
+    async function handleUtterance(text, fromVoice = true, forcedSrc = null) {
       const cleaned = text.trim();
       if (!cleaned) return;
 
-      const srcLang = role === "me" ? myLangEl.value : otherLangEl.value;
-      const dstLang = role === "me" ? otherLangEl.value : myLangEl.value;
+      const partner = partnerLangEl.value;
+      const srcLang = forcedSrc || detectScriptLang(cleaned, currentSttLang);
+      const dstLang = srcLang === "ko" ? partner : "ko";
+      const role = srcLang === "ko" ? "me" : "other";
 
-      // Pause recognition while translating & speaking to avoid echoing own TTS
       if (fromVoice && recognition) {
         try { recognition.abort(); } catch {}
       }
 
-      statusNote.textContent = "번역 중...";
+      statusNote.textContent = `${LANG_META[srcLang].label} → ${LANG_META[dstLang].label} 번역 중...`;
       const translated = await translateText(cleaned, srcLang, dstLang);
       const playBtn = addBubble({ role, srcText: cleaned, dstText: translated, srcLang, dstLang });
 
-      statusNote.textContent = activeRole
-        ? `${LANG_META[activeRole === "me" ? myLangEl.value : otherLangEl.value].label} 듣는 중...`
-        : "대기 중";
+      // Automatically flip primed mic language to the expected reply language
+      if (fromVoice) {
+        currentSttLang = dstLang;
+        updateLangUI();
+      }
 
-      if (autoSpeak && !translated.startsWith("(번역 연결 실패")) {
-        speakText(translated, dstLang, playBtn, fromVoice && Boolean(activeRole));
-      } else if (fromVoice && activeRole) {
+      statusNote.textContent = isRunning
+        ? `${LANG_META[currentSttLang].label} 듣는 중...`
+        : "대기 중 · 버튼 1개로 한↔상대어 자동 판별";
+
+      if (autoSpeak && translated && !translated.startsWith("(번역 연결 실패")) {
+        speakText(translated, dstLang, playBtn, fromVoice && isRunning);
+      } else if (fromVoice && isRunning) {
         clearTimeout(restartTimer);
-        restartTimer = setTimeout(() => startRecognition(activeRole), 250);
+        restartTimer = setTimeout(() => startRecognition(), 250);
       }
     }
 
-    function setMicUI(listening, role) {
-      isListening = listening;
-      myMicBtn.classList.toggle("listening", listening && role === "me");
-      otherMicBtn.classList.toggle("listening", listening && role === "other");
+    function setMicUI(listening) {
       pauseBtn.classList.toggle("active", listening);
-      stopBtn.disabled = !listening && !activeRole;
+      stopBtn.disabled = !listening && !isRunning;
 
-      if (listening && role) {
-        const langName = LANG_META[role === "me" ? myLangEl.value : otherLangEl.value].label;
+      if (listening) {
+        const langName = LANG_META[currentSttLang].label;
         liveBanner.classList.add("show");
         liveText.textContent = `${langName} 듣는 중... 말씀하세요`;
-        statusNote.textContent = `${langName} 음성 인식 중 · 멈추려면 ■ 버튼`;
-        // Pause icon
+        statusNote.textContent = `${langName} 인식 중 · 번역 후 상대 언어로 자동 전환`;
         pauseSvg.innerHTML = '<rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/>';
       } else {
         liveBanner.classList.remove("show");
-        // Mic icon
         pauseSvg.innerHTML = '<path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3zm5-3a1 1 0 1 0-2 0 3 3 0 1 1-6 0 1 1 0 1 0-2 0 5 5 0 0 0 4 4.9V19H9a1 1 0 1 0 0 2h6a1 1 0 1 0 0-2h-2v-3.1A5 5 0 0 0 17 11z"/>';
       }
     }
 
-    function startRecognition(role) {
+    function startRecognition() {
       if (!SpeechRec) {
         showToast("이 브라우저는 음성인식을 지원하지 않습니다. 크롬을 사용해 주세요.");
         typeRow.classList.add("open");
@@ -788,19 +1045,16 @@
         try { recognition.abort(); } catch {}
       }
 
-      activeRole = role;
-      lastRole = role;
-      const srcLang = role === "me" ? myLangEl.value : otherLangEl.value;
-
+      isRunning = true;
       const rec = new SpeechRec();
-      rec.lang = LANG_META[srcLang].stt;
+      rec.lang = LANG_META[currentSttLang].stt;
       rec.interimResults = true;
       rec.continuous = false;
       rec.maxAlternatives = 1;
 
       let gotFinal = false;
 
-      rec.onstart = () => setMicUI(true, role);
+      rec.onstart = () => setMicUI(true);
 
       rec.onresult = (event) => {
         let interim = "";
@@ -810,100 +1064,70 @@
           if (event.results[i].isFinal) finalStr += t;
           else interim += t;
         }
-        if (interim) {
-          liveText.textContent = interim;
-        }
+        if (interim) liveText.textContent = interim;
         if (finalStr.trim()) {
           gotFinal = true;
           liveText.textContent = finalStr.trim();
-          handleUtterance(role, finalStr.trim(), true);
+          handleUtterance(finalStr.trim(), true, currentSttLang);
         }
       };
 
       rec.onerror = (event) => {
         if (event.error === "not-allowed" || event.error === "service-not-allowed") {
           showToast("마이크 권한을 허용해 주세요");
-          stopAll();
+          stopAllVoice();
           return;
         }
-        if (event.error === "no-speech" && activeRole === role && !isSpeakingNow) {
+        if (event.error === "no-speech" && isRunning && !isSpeakingNow) {
           clearTimeout(restartTimer);
-          restartTimer = setTimeout(() => startRecognition(role), 300);
+          restartTimer = setTimeout(() => startRecognition(), 300);
         }
       };
 
       rec.onend = () => {
-        if (activeRole === role && !gotFinal && !isSpeakingNow) {
+        if (isRunning && !gotFinal && !isSpeakingNow) {
           clearTimeout(restartTimer);
-          restartTimer = setTimeout(() => startRecognition(role), 300);
+          restartTimer = setTimeout(() => startRecognition(), 300);
         }
       };
 
       recognition = rec;
-      try {
-        rec.start();
-      } catch {}
+      try { rec.start(); } catch {}
     }
 
-    function stopAll() {
-      activeRole = null;
+    function stopAllVoice() {
+      isRunning = false;
       clearTimeout(restartTimer);
       if (recognition) {
         try { recognition.abort(); } catch {}
         recognition = null;
       }
-      if (window.speechSynthesis) {
-        window.speechSynthesis.cancel();
-      }
+      if (window.speechSynthesis) window.speechSynthesis.cancel();
       isSpeakingNow = false;
-      setMicUI(false, null);
-      statusNote.textContent = "대기 중 · 버튼을 누르고 말씀하세요";
+      setMicUI(false);
+      statusNote.textContent = "대기 중 · 버튼 1개로 한↔상대어 자동 판별";
     }
 
-    // Event bindings
-    myMicBtn.onclick = () => {
-      if (activeRole === "me") stopAll();
-      else startRecognition("me");
-    };
-
-    otherMicBtn.onclick = () => {
-      if (activeRole === "other") stopAll();
-      else startRecognition("other");
-    };
-
     pauseBtn.onclick = () => {
-      if (activeRole) stopAll();
-      else startRecognition(lastRole);
+      if (isRunning) stopAllVoice();
+      else startRecognition();
     };
 
-    stopBtn.onclick = stopAll;
+    stopBtn.onclick = stopAllVoice;
 
-    swapBtn.onclick = () => {
-      const tmp = myLangEl.value;
-      myLangEl.value = otherLangEl.value;
-      otherLangEl.value = tmp;
-      updateLabels();
-      savePrefs();
-      if (activeRole) startRecognition(activeRole);
-      showToast(`${LANG_META[myLangEl.value].label} ⇄ ${LANG_META[otherLangEl.value].label}`);
+    listenLangPill.onclick = () => {
+      currentSttLang = currentSttLang === "ko" ? partnerLangEl.value : "ko";
+      updateLangUI();
+      if (isRunning) startRecognition();
+      else showToast(`다음 인식 언어: ${LANG_META[currentSttLang].label}`);
     };
 
-    myLangEl.onchange = () => {
-      if (myLangEl.value === otherLangEl.value) {
-        otherLangEl.value = myLangEl.value === "ko" ? "ja" : "ko";
-      }
-      updateLabels();
+    partnerLangEl.onchange = () => {
+      if (currentSttLang !== "ko") currentSttLang = partnerLangEl.value;
+      updateLangUI();
       savePrefs();
-      if (activeRole === "me") startRecognition("me");
-    };
-
-    otherLangEl.onchange = () => {
-      if (otherLangEl.value === myLangEl.value) {
-        myLangEl.value = otherLangEl.value === "ko" ? "ja" : "ko";
-      }
-      updateLabels();
-      savePrefs();
-      if (activeRole === "other") startRecognition("other");
+      if (isRunning) startRecognition();
+      showToast(`한국어 ⇄ ${LANG_META[partnerLangEl.value].label}`);
     };
 
     ttsToggle.onclick = () => {
@@ -912,7 +1136,6 @@
       ttsToggle.textContent = autoSpeak ? "🔊 음성" : "🔇 음소거";
       if (!autoSpeak && window.speechSynthesis) window.speechSynthesis.cancel();
       savePrefs();
-      showToast(autoSpeak ? "자동 음성 읽기 켜짐" : "자동 음성 읽기 꺼짐");
     };
 
     typeToggle.onclick = () => {
@@ -924,7 +1147,7 @@
       const txt = typeInput.value.trim();
       if (!txt) return;
       typeInput.value = "";
-      await handleUtterance("me", txt, false);
+      await handleUtterance(txt, false, null);
     }
 
     sendBtn.onclick = submitTyped;
@@ -942,23 +1165,223 @@
       showToast("대화 내역을 지웠습니다");
     };
 
+    // ===== CAMERA OCR FUNCTIONS (0원 client-side Tesseract.js) =====
+    function loadTesseractScript() {
+      if (tesseractReady || window.Tesseract) {
+        tesseractReady = true;
+        return Promise.resolve();
+      }
+      return new Promise((resolve, reject) => {
+        const s = document.createElement("script");
+        s.src = "https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";
+        s.onload = () => { tesseractReady = true; resolve(); };
+        s.onerror = () => reject(new Error("OCR 엔진 로드 실패"));
+        document.head.appendChild(s);
+      });
+    }
+
+    async function getOcrWorker(langCode) {
+      const tessLang = LANG_META[langCode].ocr;
+      if (workerCache[tessLang]) return workerCache[tessLang];
+      camStatus.textContent = `${LANG_META[langCode].label} 글자 인식 모델 로딩 중... (최초 1회)`;
+      await loadTesseractScript();
+      const worker = await window.Tesseract.createWorker(tessLang);
+      workerCache[tessLang] = worker;
+      return worker;
+    }
+
+    async function startCamera() {
+      if (camStream) return;
+      try {
+        camStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: "environment" }, width: { ideal: 1280 }, height: { ideal: 720 } },
+          audio: false
+        });
+        camVideo.srcObject = camStream;
+        camStatus.textContent = "카메라 켜짐 · 글자를 박스 안에 맞추세요";
+      } catch (e) {
+        camStatus.textContent = "카메라 권한 필요 (또는 아래 [사진] 버튼 사용)";
+        showToast("카메라 권한을 허용해 주세요");
+      }
+    }
+
+    function stopCamera() {
+      setCamAuto(false);
+      if (camStream) {
+        camStream.getTracks().forEach(t => t.stop());
+        camStream = null;
+        camVideo.srcObject = null;
+      }
+    }
+
+    function setCamAuto(on) {
+      camAutoOn = on;
+      camAutoBtn.classList.toggle("auto-on", on);
+      camAutoBtn.textContent = on ? "⏹ 자동 스캔 중" : "🔄 자동 스캔";
+      clearInterval(camAutoTimer);
+      if (on) {
+        camAutoTimer = setInterval(() => {
+          if (!ocrBusy && camView.classList.contains("active") && camPhotoPreview.style.display === "none") {
+            captureAndTranslate();
+          }
+        }, 3000);
+        captureAndTranslate();
+      }
+    }
+
+    async function runOcrOnCanvas(canvas) {
+      if (ocrBusy) return;
+      ocrBusy = true;
+      const srcLang = partnerLangEl.value;
+      const dstLang = "ko";
+      try {
+        const worker = await getOcrWorker(srcLang);
+        camStatus.textContent = "글자 읽는 중...";
+        const { data } = await worker.recognize(canvas);
+        const raw = (data.text || "")
+          .replace(/\r/g, " ")
+          .replace(/\n+/g, " ")
+          .replace(/\s{2,}/g, " ")
+          .trim();
+
+        if (!raw || raw.length < 2) {
+          camStatus.textContent = "글자가 잘 안 보입니다. 조금 더 가까이 비춰주세요.";
+          ocrBusy = false;
+          return;
+        }
+
+        // Skip re-translating exact same text in auto mode
+        if (raw === lastCamSrc && camAutoOn) {
+          camStatus.textContent = "인식 유지 중 (같은 문장)";
+          ocrBusy = false;
+          return;
+        }
+
+        camStatus.textContent = "번역 중...";
+        const translated = await translateText(raw, srcLang, dstLang);
+        lastCamSrc = raw;
+        lastCamDst = translated;
+        lastCamSrcLang = srcLang;
+        lastCamDstLang = dstLang;
+
+        camDst.textContent = translated;
+        camSrc.textContent = raw;
+        camActions.style.display = "flex";
+        camStatus.textContent = `완료 (${LANG_META[srcLang].label} → 한국어)`;
+      } catch (err) {
+        camStatus.textContent = "인식 오류 · 네트워크를 확인하고 다시 시도해 주세요";
+      } finally {
+        ocrBusy = false;
+      }
+    }
+
+    function captureAndTranslate() {
+      if (!camVideo.videoWidth || !camVideo.videoHeight) {
+        showToast("카메라가 아직 준비 중입니다");
+        return;
+      }
+      // Crop strictly inside the visible guide box for faster & cleaner OCR
+      const vw = camVideo.videoWidth;
+      const vh = camVideo.videoHeight;
+      const sx = Math.floor(vw * 0.08);
+      const sy = Math.floor(vh * 0.20);
+      const sw = Math.floor(vw * 0.84);
+      const sh = Math.floor(vh * 0.36);
+
+      const canvas = document.createElement("canvas");
+      canvas.width = sw;
+      canvas.height = sh;
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(camVideo, sx, sy, sw, sh, 0, 0, sw, sh);
+      runOcrOnCanvas(canvas);
+    }
+
+    camSnapBtn.onclick = () => {
+      if (camPhotoPreview.style.display === "block") {
+        // Re-scan current uploaded photo
+        const c = document.createElement("canvas");
+        c.width = camPhotoPreview.naturalWidth;
+        c.height = camPhotoPreview.naturalHeight;
+        c.getContext("2d").drawImage(camPhotoPreview, 0, 0);
+        runOcrOnCanvas(c);
+      } else {
+        captureAndTranslate();
+      }
+    };
+
+    camAutoBtn.onclick = () => {
+      camPhotoPreview.style.display = "none";
+      camClearPhotoBtn.style.display = "none";
+      setCamAuto(!camAutoOn);
+    };
+
+    camFileBtn.onclick = () => camFileInput.click();
+    camFileInput.onchange = (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      setCamAuto(false);
+      const url = URL.createObjectURL(file);
+      camPhotoPreview.onload = () => {
+        camPhotoPreview.style.display = "block";
+        camClearPhotoBtn.style.display = "inline-block";
+        const c = document.createElement("canvas");
+        const maxSide = 1400;
+        const scale = Math.min(1, maxSide / Math.max(camPhotoPreview.naturalWidth, camPhotoPreview.naturalHeight));
+        c.width = Math.round(camPhotoPreview.naturalWidth * scale);
+        c.height = Math.round(camPhotoPreview.naturalHeight * scale);
+        c.getContext("2d").drawImage(camPhotoPreview, 0, 0, c.width, c.height);
+        runOcrOnCanvas(c);
+      };
+      camPhotoPreview.src = url;
+      camFileInput.value = "";
+    };
+
+    camClearPhotoBtn.onclick = () => {
+      camPhotoPreview.style.display = "none";
+      camClearPhotoBtn.style.display = "none";
+      camStatus.textContent = "카메라 켜짐 · 글자를 박스 안에 맞추세요";
+    };
+
+    camSpeakBtn.onclick = () => speakText(lastCamDst, lastCamDstLang, camSpeakBtn, false);
+    camToChatBtn.onclick = () => {
+      if (!lastCamDst) return;
+      addBubble({ role: "other", srcText: lastCamSrc, dstText: lastCamDst, srcLang: lastCamSrcLang, dstLang: lastCamDstLang });
+      showToast("음성 통역 대화창에 저장했습니다");
+    };
+
+    // Tab switching
+    tabVoice.onclick = () => {
+      tabVoice.classList.add("active");
+      tabCam.classList.remove("active");
+      voiceView.classList.add("active");
+      camView.classList.remove("active");
+      stopCamera();
+    };
+
+    tabCam.onclick = () => {
+      stopAllVoice();
+      tabCam.classList.add("active");
+      tabVoice.classList.remove("active");
+      camView.classList.add("active");
+      voiceView.classList.remove("active");
+      startCamera();
+    };
+
     // Preload voices
     if (window.speechSynthesis) {
       window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
       window.speechSynthesis.getVoices();
     }
 
-    // PWA install prompt & SW registration
+    // PWA install & Service Worker
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("/tl/sw.js", { scope: "/tl/" }).catch(() => {});
     }
-
     window.addEventListener("beforeinstallprompt", (e) => {
       e.preventDefault();
       deferredPrompt = e;
       installBtn.style.display = "flex";
     });
-
     installBtn.onclick = async () => {
       if (!deferredPrompt) return;
       deferredPrompt.prompt();

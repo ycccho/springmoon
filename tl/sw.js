@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tl-interpreter-v1';
+const CACHE_NAME = 'tl-interpreter-v2';
 const ASSETS = [
   '/tl/',
   '/tl/index.html',
